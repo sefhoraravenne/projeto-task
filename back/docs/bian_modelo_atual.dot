@@ -1,0 +1,115 @@
+digraph G {
+    rankdir=LR;
+    node [shape=box, style=filled, fillcolor=lightblue];
+    edge [color=gray50];
+
+    // Subgráficos para cada domínio principal
+    subgraph cluster_acesso {
+        label="Controle de Acesso e Autenticação";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor=lightblue];
+
+        acesso_control [label="Access Control\n/access-control"];
+        autenticacao [label="Autenticação\n/authenticate"];
+        criptografia [label="Criptografia\n/crypt"];
+    }
+
+    subgraph cluster_financeiro {
+        label="Carteira e Transações";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor=lightblue];
+
+        carteira [label="Carteira\n/wallet"];
+        transacao [label="Transação\n/transaction"];
+        movimento [label="Movimento\n/movement"];
+        engine_conta [label="Engine de Conta\n/account-engine"];
+        alerta_conta [label="Alerta de Conta\n/account-alert"];
+    }
+
+    subgraph cluster_comunicacao {
+        label="Notificações e Comunicações";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor=lightblue];
+
+        notificacao [label="Notificação\n/notification"];
+        ses [label="Amazon SES\n/ses"];
+        recaptcha [label="ReCaptcha\n/recaptcha"];
+    }
+
+    subgraph cluster_conteudo {
+        label="Publicações e Periódicos";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor=lightblue];
+
+        publicacao [label="Publicação\n/publication"];
+        periodico [label="Periódico\n/periodical"];
+    }
+
+    subgraph cluster_pendencias {
+        label="Gestão de Pendências";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor=lightblue];
+
+        pendencia [label="Pendência\n/pendency"];
+        sla [label="SLA de Pendência\n/pendency-sla"];
+    }
+
+    subgraph cluster_auditoria {
+        label="Auditoria e Logs";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor=lightblue];
+
+        audit_log [label="Log de Auditoria\n/audit-log"];
+        data_lake [label="Data Lake\n/data-lake"];
+    }
+
+    subgraph cluster_infra {
+        label="Utilitários e Infraestrutura";
+        style=filled;
+        color=lightgrey;
+        node [style=filled, fillcolor=lightblue];
+
+        utils [label="Utilitários\n/utils"];
+        redis [label="Cache Redis\n/redis-cache"];
+        upload [label="Upload de Arquivos\n/files-upload"];
+        paginacao [label="Paginação\n/pagination"];
+        config [label="Configuração\n/config"];
+        common [label="Comum\n/common"];
+        prisma [label="Prisma Service\n/_prisma-service"];
+    }
+
+    // Integrações Externas
+    node [shape=box, style=filled, fillcolor=lightgreen];
+    aws_ses [label="AWS SES"];
+    aws_s3 [label="AWS S3"];
+    redis_external [label="Redis"];
+    recaptcha_external [label="Google ReCaptcha"];
+
+    // Relacionamentos
+    ses -> aws_ses [label="envia emails"];
+    upload -> aws_s3 [label="armazena arquivos"];
+    redis -> redis_external [label="cache"];
+    recaptcha -> recaptcha_external [label="validação"];
+
+    // Fluxos principais
+    autenticacao -> acesso_control [label="valida"];
+    carteira -> transacao [label="processa"];
+    transacao -> movimento [label="registra"];
+    engine_conta -> carteira [label="gerencia"];
+    notificacao -> ses [label="envia"];
+    pendencia -> sla [label="monitora"];
+    audit_log -> data_lake [label="armazena"];
+
+    // Dependências de Infraestrutura
+    edge [style=dashed];
+    carteira -> redis [label="cache"];
+    transacao -> redis [label="cache"];
+    publicacao -> upload [label="upload"];
+    periodico -> upload [label="upload"];
+} 
