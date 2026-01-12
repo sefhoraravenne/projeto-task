@@ -1,0 +1,39 @@
+<svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" role="img" aria-label="Logout">
+  <defs>
+    <!-- borda degradê -->
+    <linearGradient id="gBorder_logout" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7C39FF"></stop>
+      <stop offset="55%" stop-color="#D22730"></stop>
+      <stop offset="100%" stop-color="#FFB34A"></stop>
+    </linearGradient>
+
+    <!-- seta / linha: mesmo degradê -->
+    <linearGradient id="gArrow_logout" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFE07A"></stop>
+      <stop offset="100%" stop-color="#FF8A2D"></stop>
+    </linearGradient>
+
+    <!-- glow -->
+    <filter id="fGlow_logout" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.6" result="blur"></feGaussianBlur>
+      <feMerge>
+        <feMergeNode in="blur"></feMergeNode>
+        <feMergeNode in="SourceGraphic"></feMergeNode>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- quadrado externo -->
+  <rect x="6" y="6" width="52" height="52" rx="10" stroke="url(#gBorder_logout)" stroke-width="4" fill="none" filter="url(#fGlow_logout)"></rect>
+
+  <!-- quadrado interno -->
+  <rect x="20" y="20" width="30" height="30" rx="6" stroke="url(#gBorder_logout)" stroke-width="2" fill="none"></rect>
+
+  <!-- LINHA HORIZONTAL (—) — usa mesmo degradê que a ponta -->
+  <!-- começa mais à esquerda, atravessa a base da ponta -->
+  <line x1="12" y1="34.5" x2="40" y2="34.5" stroke="url(#gArrow_logout)" stroke-width="2" stroke-linecap="round"></line>
+
+  <!-- PONTA da seta (polyline stroked, fina) — começa onde a linha termina -->
+  <!-- pontos deslocados para a esquerda (tip mais próximo) -->
+  <polyline points="40,28 46,34.5 40,41" stroke="url(#gArrow_logout)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></polyline>
+</svg>

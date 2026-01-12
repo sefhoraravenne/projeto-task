@@ -1,0 +1,40 @@
+<div class="p-6 sm:p-8 h-full bg-white">
+  @if(user()) {
+    <div class="max-w-4xl mx-auto">
+      <div class="flex items-center gap-6 mb-8">
+        <img [src]="user().avatarUrl ? 'http://localhost:3000' + user().avatarUrl : 'https://picsum.photos/200'" 
+             alt="Avatar de {{ user().name }}"
+             class="w-24 h-24 rounded-full object-cover border-4 border-red-200 shadow-lg">
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-bold text-gray-800">
+            Olá <span class="text-red-600">{{ user().name }}</span>!
+          </h1>
+          <p class="text-lg text-gray-600 mt-1">Seja Bem-Vindo(a)!!!</p>
+        </div>
+      </div>
+      
+      <p class="text-lg text-gray-600 mb-6">Aqui estão as informações do seu perfil:</p>
+
+      <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="p-6">
+          <dl class="space-y-4">
+            @for (entry of objectEntries(user()); track entry[0]) {
+              @if(entry[0] !== 'id' && entry[0] !== 'avatarUrl' && entry[0] !== 'name') {
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-b pb-4 last:border-b-0">
+                  <dt class="font-semibold text-gray-600 col-span-1">{{ formatHeader(entry[0]) }}</dt>
+                  <dd class="text-gray-800 col-span-2 break-words">
+                      {{ entry[1] }}
+                  </dd>
+                </div>
+              }
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  } @else {
+     <div class="text-center p-10">
+        <p class="text-gray-500 animate-pulse">Carregando perfil...</p>
+    </div>
+  }
+</div>
